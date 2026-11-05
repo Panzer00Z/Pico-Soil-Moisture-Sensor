@@ -4,7 +4,7 @@
 
 **A breadboard prototype that reads a capacitive soil probe and reports the moisture level.**
 
-<p><img src="https://img.shields.io/badge/Prototype%20-%20working%20on%20the%20bench-57606a" alt="Prototype - working on the bench" height="20"> &nbsp; <img src="https://img.shields.io/badge/Little%20Project-0969da" alt="Little Project" height="20"></p>
+<p><img src="https://img.shields.io/badge/Prototype%20-%20working%20on%20the%20bench-57606a" alt="Prototype - working on the bench" height="20"></p>
 
 <p><img src="https://img.shields.io/badge/Raspberry%20Pi%20Pico-0969da" alt="Raspberry Pi Pico" height="20"> <img src="https://img.shields.io/badge/ADC-0969da" alt="ADC" height="20"> <img src="https://img.shields.io/badge/Sensor-0969da" alt="Sensor" height="20"> <img src="https://img.shields.io/badge/OLED-0969da" alt="OLED" height="20"> <img src="https://img.shields.io/badge/Breadboard-0969da" alt="Breadboard" height="20"></p>
 
@@ -18,7 +18,7 @@
 
 |  |  |
 |---|---|
-| **Category** | Little Project &middot; Sensor and signal conditioning |
+| **Focus** | Sensor and signal conditioning |
 | **Started** | Date to be confirmed |
 | **Status** | Prototype - working on the bench |
 | **Core hardware** | Raspberry Pi Pico, capacitive soil moisture sensor, SH1106 OLED |
