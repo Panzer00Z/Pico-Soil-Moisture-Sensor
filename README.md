@@ -6,7 +6,7 @@
 
 <p><img src="https://img.shields.io/badge/Prototype%20-%20working%20on%20the%20bench-57606a" alt="Prototype - working on the bench" height="20"></p>
 
-<p><img src="https://img.shields.io/badge/Raspberry%20Pi%20Pico-0969da" alt="Raspberry Pi Pico" height="20"> <img src="https://img.shields.io/badge/ADC-0969da" alt="ADC" height="20"> <img src="https://img.shields.io/badge/Sensor-0969da" alt="Sensor" height="20"> <img src="https://img.shields.io/badge/OLED-0969da" alt="OLED" height="20"> <img src="https://img.shields.io/badge/Breadboard-0969da" alt="Breadboard" height="20"></p>
+<p><img src="https://img.shields.io/badge/Raspberry%20Pi%20Pico-0969da" alt="Raspberry Pi Pico" height="20"> <img src="https://img.shields.io/badge/KiCad-0969da" alt="KiCad" height="20"> <img src="https://img.shields.io/badge/ADC-0969da" alt="ADC" height="20"> <img src="https://img.shields.io/badge/Sensor-0969da" alt="Sensor" height="20"> <img src="https://img.shields.io/badge/OLED-0969da" alt="OLED" height="20"> <img src="https://img.shields.io/badge/Breadboard-0969da" alt="Breadboard" height="20"></p>
 
 <img src="photos/01-probe-pico-and-display.jpg" width="880" alt="The capacitive soil moisture probe, the Raspberry Pi Pico and the display module on a solderless breadboard, wired with jumper leads">
 
@@ -22,7 +22,7 @@
 | **Started** | Not recorded |
 | **Status** | Prototype - working on the bench |
 | **Core hardware** | Raspberry Pi Pico, capacitive soil moisture sensor, SH1106 OLED |
-| **Design tools** | KiCad, breadboarding, soldering |
+| **Design tools** | KiCad, breadboarding, soldering, bench instrumentation |
 | **Scope** | Schematic capture, signal conditioning and bench bring-up |
 
 ## Overview
@@ -76,6 +76,17 @@ The Pico's status LED gives a quick visual confirmation that the node is alive w
 | Inductor | 27 uH supply filtering | 2 |
 | Solderless breadboard | Prototype platform | 1 |
 | Jumper wire | Interconnect and the probe lead | as needed |
+
+### Software and tools
+
+A breadboard prototype, so the schematic and the wiring were developed together and each change was a matter of moving a jumper.
+
+| Tool | Category | What it was used for |
+|---|---|---|
+| KiCad | EDA | Schematic capture for the signal-conditioning chain - the series resistor, the calibration trimmers, the inductor and the bulk and decoupling capacitors - drawn alongside the breadboard. Drawing it at the same time caught two connection errors before they cost an afternoon of debugging. |
+| Solderless breadboard and jumper wire | Assembly | The prototype platform itself. The circuit was still being tuned, so every change was a jumper rather than a re-solder. |
+| Soldering station | Assembly | The probe lead and the four-wire connector to the probe. |
+| Bench instrumentation | Test and measurement | Watching the probe's analog output and the supply rails while the calibration trimmers were adjusted - the readings were not stable until the decoupling was right. |
 
 ### Build and testing
 
