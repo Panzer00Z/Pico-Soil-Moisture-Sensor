@@ -80,8 +80,8 @@ Two views of the breadboard prototype, and the schematic that goes with it.
 
 <table>
 <tr>
-<td width="3100%" align="center"><img src="photos/02-breadboard-reverse-view.jpg" width="93" alt="The same breadboard from the other side, showing the ADC breakout and the wiring"><br><sub>Reverse view of the breadboard</sub></td>
-<td width="3100%" align="center"><img src="photos/03-schematic.jpg" width="93" alt="Schematic showing the probe feeding the ADC, with the reference divider, the calibration potentiometer and the indicator LED"><br><sub>Schematic</sub></td>
+<td width="33%" align="center"><img src="photos/02-breadboard-reverse-view.jpg" width="280" alt="The same breadboard from the other side, showing the ADC breakout and the wiring"><br><sub>Reverse view of the breadboard</sub></td>
+<td width="33%" align="center"><img src="photos/03-schematic.jpg" width="280" alt="Schematic showing the probe feeding the ADC, with the reference divider, the calibration potentiometer and the indicator LED"><br><sub>Schematic</sub></td>
 </tr>
 </table>
 </div>
@@ -116,8 +116,8 @@ Two views of the breadboard prototype, and the schematic that goes with it.
 
 <table>
 <tr>
-<td width="3100%" align="center"><img src="photos/02-breadboard-reverse-view.jpg" width="93" alt="The same breadboard from the other side, showing the ADC breakout and the wiring"><br><sub>Reverse view of the breadboard</sub></td>
-<td width="3100%" align="center"><img src="photos/03-schematic.jpg" width="93" alt="Schematic showing the probe feeding the ADC, with the reference divider, the calibration potentiometer and the indicator LED"><br><sub>Schematic</sub></td>
+<td width="33%" align="center"><img src="photos/02-breadboard-reverse-view.jpg" width="280" alt="The same breadboard from the other side, showing the ADC breakout and the wiring"><br><sub>Reverse view of the breadboard</sub></td>
+<td width="33%" align="center"><img src="photos/03-schematic.jpg" width="280" alt="Schematic showing the probe feeding the ADC, with the reference divider, the calibration potentiometer and the indicator LED"><br><sub>Schematic</sub></td>
 </tr>
 </table>
 </div>
