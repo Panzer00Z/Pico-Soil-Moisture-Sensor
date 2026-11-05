@@ -4,11 +4,11 @@
 
 **A breadboard prototype that reads a capacitive soil probe and reports the moisture level.**
 
-<p>![Prototype%20-%20working%20on%20the%20bench](https://img.shields.io/badge/Prototype%20-%20working%20on%20the%20bench-57606a) &nbsp; ![Little%20Project](https://img.shields.io/badge/Little%20Project-0969da)</p>
+<p><img src="https://img.shields.io/badge/Prototype%20-%20working%20on%20the%20bench-57606a" alt="Prototype - working on the bench" height="20"> &nbsp; <img src="https://img.shields.io/badge/Little%20Project-0969da" alt="Little Project" height="20"></p>
 
-<p>![Raspberry%20Pi%20Pico](https://img.shields.io/badge/Raspberry%20Pi%20Pico-0969da) ![ADC](https://img.shields.io/badge/ADC-0969da) ![Sensor](https://img.shields.io/badge/Sensor-0969da) ![Breadboard](https://img.shields.io/badge/Breadboard-0969da) ![KiCad](https://img.shields.io/badge/KiCad-0969da)</p>
+<p><img src="https://img.shields.io/badge/Raspberry%20Pi%20Pico-0969da" alt="Raspberry Pi Pico" height="20"> <img src="https://img.shields.io/badge/ADC-0969da" alt="ADC" height="20"> <img src="https://img.shields.io/badge/Sensor-0969da" alt="Sensor" height="20"> <img src="https://img.shields.io/badge/OLED-0969da" alt="OLED" height="20"> <img src="https://img.shields.io/badge/Breadboard-0969da" alt="Breadboard" height="20"></p>
 
-<img src="photos/01-breadboard-probe-reading.jpg" width="880" alt="The capacitive soil moisture probe on a solderless breadboard with the controller and jumper wiring">
+<img src="photos/01-probe-pico-and-display.jpg" width="880" alt="The capacitive soil moisture probe, the Raspberry Pi Pico and the display module on a solderless breadboard, wired with jumper leads">
 
 </div>
 
@@ -21,67 +21,72 @@
 | **Category** | Little Project &middot; Sensor and signal conditioning |
 | **Started** | Date to be confirmed |
 | **Status** | Prototype - working on the bench |
-| **Core hardware** | Capacitive soil moisture probe v2.0, SPI ADC breakout, Raspberry Pi Pico |
+| **Core hardware** | Raspberry Pi Pico, capacitive soil moisture sensor, SH1106 OLED |
 | **Design tools** | KiCad, breadboarding, soldering |
 | **Scope** | Schematic capture, signal conditioning and bench bring-up |
 
 ## Overview
 
-A small sensor node: a capacitive soil moisture probe read through an ADC and reported by a microcontroller. Capacitive probes are used instead of the resistive ones because they do not corrode in wet soil and they do not put a DC path through the probe.
+A small sensor node: a capacitive soil moisture probe read by a Raspberry Pi Pico and reported on a local display. Capacitive probes are used instead of the resistive ones because they do not corrode in wet soil and they do not put a DC path through the probe.
 
-The work here is mostly in the signal conditioning. The probe's output sits in a range that has to be brought into the ADC's input window, with a resistor divider setting the reference and a potentiometer providing an adjustable calibration point for dry and wet soil.
+The work here is mostly in the signal conditioning and the calibration. The probe hangs off the breadboard on a four-wire connector, its analog output is conditioned and trimmed, and the Pico's own 12-bit ADC does the reading - no external converter needed.
 
-Everything is currently on a solderless breadboard, with the schematic captured alongside it.
+A 1.3&nbsp;inch SH1106 OLED on I2C gives the node a local readout, and everything is currently on a solderless breadboard with the circuit diagram captured alongside it.
 
 ### Goals
 
 - Read a capacitive soil moisture probe reliably rather than chasing drift.
 - Condition the probe output into the ADC's input range.
 - Provide a calibration point so the reading means something in a real pot of soil.
+- Give the node a local display so it can be read without a serial terminal.
 - Keep the whole thing on one breadboard so it can be reconfigured quickly.
 
 ### Planning and design
 
-The probe's output is fed into a resistor divider that sets the ADC's reference, which in turn is what makes the reading interpretable.
+The probe's analog output is conditioned before it reaches the ADC: a series resistor and a trimmer set the level, which is what makes the reading interpretable rather than just a number.
 
-A potentiometer in the divider gives an adjustable threshold, so the dry and wet endpoints can be set for the actual soil rather than assumed.
+A second trimmer and the surrounding network cover the supply side, with an inductor and bulk capacitors filtering each rail so the reading does not move when the supply does.
 
-The decoupling capacitors close to the ADC were the subject of a second pass; without them the readings picked up enough noise to make the calibration unstable.
+The decoupling close to the ADC was the subject of a second pass; without it the readings picked up enough noise to make the calibration unstable.
 
-An indicator LED on the board gives a quick visual confirmation that the node is alive without needing a serial terminal attached.
+The OLED sits on I2C, which keeps the display bus separate from the analog side of the circuit, so the two do not have to be multiplexed in software.
+
+The Pico's status LED gives a quick visual confirmation that the node is alive without needing a serial terminal attached.
 
 #### Design decisions
 
 | Decision | Reasoning |
 |---|---|
 | Capacitive probe rather than a resistive one | Resistive probes corrode in wet soil and inject a DC current into it. The capacitive version lasts far longer and does not affect what is growing. |
-| Resistor divider to set the ADC reference | It adapts the probe's output to the ADC's input range and makes the reading adjustable. |
-| Adjustable potentiometer for calibration | Soil type changes the readings far more than any fixed divider can accommodate. |
+| Use the Pico's own ADC instead of an external converter | The RP2040 already has a 12-bit ADC, so adding a separate ADC module would only add cost and another bus to share. |
+| Adjustable trimmers for calibration | Soil type changes the readings far more than any fixed divider can accommodate. |
+| SH1106 OLED on I2C for the readout | A local display means the node can be used without a laptop, and I2C keeps the display bus off the analog side of the board. |
 | Breadboard rather than a PCB | The circuit is still being tuned, and the breadboard makes each change a matter of moving one jumper. |
 
 ### Key components
 
 | Component | Specification | Qty |
 |---|---|---|
-| Capacitive soil moisture sensor v2.0 | Two-probe capacitive sensor | 1 |
-| ADC breakout | SPI ADC, read by the microcontroller | 1 |
-| Raspberry Pi Pico | Reads the ADC over SPI | 1 |
-| Resistors | 1 kOhm and 10 kOhm divider | 2 |
-| Capacitors | 10 nF and 100 nF decoupling | 2 |
-| Indicator LED | Power and activity indicator | 1 |
-| Potentiometer | Calibration trim | 1 |
+| Raspberry Pi Pico | Reads the probe output over its own ADC | 1 |
+| Capacitive soil moisture sensor | Corrosion-resistant probe, 3.3-5.5 V | 1 |
+| SH1106 OLED module | 1.3 inch, 128x64, I2C | 1 |
+| Trimmer potentiometer | Calibration trim, RV1 and RV2 | 2 |
+| Resistor | 1 kOhm series resistor on the analog output | 1 |
+| Capacitors | 100 uF bulk and 100 nF decoupling | 2 |
+| Inductor | 27 uH supply filtering | 2 |
 | Solderless breadboard | Prototype platform | 1 |
+| Jumper wire | Interconnect and the probe lead | as needed |
 
 ### Build and testing
 
-Two views of the breadboard prototype, and the schematic that goes with it.
+Two views of the breadboard prototype, and the circuit diagram that goes with it.
 
 <div align="center">
 
 <table>
 <tr>
-<td width="33%" align="center"><img src="photos/02-breadboard-reverse-view.jpg" width="280" alt="The same breadboard from the other side, showing the ADC breakout and the wiring"><br><sub>Reverse view of the breadboard</sub></td>
-<td width="33%" align="center"><img src="photos/03-schematic.jpg" width="280" alt="Schematic showing the probe feeding the ADC, with the reference divider, the calibration potentiometer and the indicator LED"><br><sub>Schematic</sub></td>
+<td width="33%" align="center"><img src="photos/02-breadboard-with-readout.jpg" width="280" alt="The same breadboard with the display module lit, showing the moisture-level graphic"><br><sub>The readout</sub></td>
+<td width="33%" align="center"><img src="photos/03-schematic.jpg" width="280" alt="The circuit diagram for the node, with the probe, the calibration trimmers, the filtered supplies and the microcontroller"><br><sub>Schematic</sub></td>
 </tr>
 </table>
 </div>
@@ -91,20 +96,22 @@ Two views of the breadboard prototype, and the schematic that goes with it.
 **What worked**
 
 - The capacitive probe reads far more repeatably than a resistive one - the readings settle instead of drifting with time.
-- The calibration potentiometer makes the output usable across different soils without re-soldering anything.
+- The calibration trimmers make the output usable across different soils without re-soldering anything.
+- Using the Pico's own ADC removed a whole module from the breadboard and one bus from the firmware.
 - Building the schematic alongside the breadboard caught two connection errors before they cost an afternoon of debugging.
 - The whole node fits on a single breadboard, so it moves between the bench and a pot of soil easily.
 
 **What did not work**
 
-- The first divider value made the readings bunch up in the middle of the range, so the usable span was narrow.
+- The first trimmer value made the readings bunch up in the middle of the range, so the usable span was narrow.
 - Without the decoupling capacitors the readings were noisy enough that calibration would not hold.
 - The probe is sensitive to the probe-to-probe spacing, so readings move when the probes are re-inserted.
+- The four-wire lead to the probe is long and unshielded, so it picks up noise when it is moved.
 - There is no enclosure, so the board is exposed and the connector is easy to knock.
 
 **What I would change in the next iteration**
 
-- Move the circuit onto a small PCB once the divider values are settled.
+- Move the circuit onto a small PCB once the trimmer values are settled.
 - Add a second probe so the reading can be compensated for soil temperature.
 - Average multiple samples to cut the remaining noise.
 - Add a small enclosure so the node can sit in soil safely.
@@ -116,15 +123,16 @@ Two views of the breadboard prototype, and the schematic that goes with it.
 
 <table>
 <tr>
-<td width="33%" align="center"><img src="photos/02-breadboard-reverse-view.jpg" width="280" alt="The same breadboard from the other side, showing the ADC breakout and the wiring"><br><sub>Reverse view of the breadboard</sub></td>
-<td width="33%" align="center"><img src="photos/03-schematic.jpg" width="280" alt="Schematic showing the probe feeding the ADC, with the reference divider, the calibration potentiometer and the indicator LED"><br><sub>Schematic</sub></td>
+<td width="33%" align="center"><img src="photos/02-breadboard-with-readout.jpg" width="280" alt="The same breadboard with the display module lit, showing the moisture-level graphic"><br><sub>The readout</sub></td>
+<td width="33%" align="center"><img src="photos/03-schematic.jpg" width="280" alt="The circuit diagram for the node, with the probe, the calibration trimmers, the filtered supplies and the microcontroller"><br><sub>Schematic</sub></td>
 </tr>
 </table>
 </div>
 
 ### Credits and references
 
-- The capacitive soil moisture probe v2.0 is a common off-the-shelf sensor module.
+- The capacitive soil moisture sensor module and the reference circuit this build follows are from [TheEngineeringProjects](https://www.theengineeringprojects.com/) - the schematic here is a redraw of their design.
+- The Raspberry Pi Pico and the SH1106 OLED are off-the-shelf modules; the breadboard build and its wiring are my own.
 
 ---
 
