@@ -19,7 +19,7 @@
 |  |  |
 |---|---|
 | **Focus** | Sensor and signal conditioning |
-| **Started** | Date to be confirmed |
+| **Started** | Not recorded |
 | **Status** | Prototype - working on the bench |
 | **Core hardware** | Raspberry Pi Pico, capacitive soil moisture sensor, SH1106 OLED |
 | **Design tools** | KiCad, breadboarding, soldering |
