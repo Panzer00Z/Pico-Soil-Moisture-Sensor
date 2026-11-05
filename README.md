@@ -93,7 +93,7 @@ Two views of the breadboard prototype, and the circuit diagram that goes with it
 
 ### Results
 
-**What worked**
+**What went well**
 
 - The capacitive probe reads far more repeatably than a resistive one - the readings settle instead of drifting with time.
 - The calibration trimmers make the output usable across different soils without re-soldering anything.
@@ -101,7 +101,7 @@ Two views of the breadboard prototype, and the circuit diagram that goes with it
 - Building the schematic alongside the breadboard caught two connection errors before they cost an afternoon of debugging.
 - The whole node fits on a single breadboard, so it moves between the bench and a pot of soil easily.
 
-**What did not work**
+**What went wrong**
 
 - The first trimmer value made the readings bunch up in the middle of the range, so the usable span was narrow.
 - Without the decoupling capacitors the readings were noisy enough that calibration would not hold.
